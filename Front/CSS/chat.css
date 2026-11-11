@@ -333,7 +333,6 @@ button {
     margin-bottom: 5px;
 }
 
-<<<<<<< HEAD
 .chat-navigation {
     display: flex;
     align-items: center;
@@ -363,8 +362,6 @@ button {
     border-color: var(--primary-dark);
 }
 
-=======
->>>>>>> 6465356a40555210988254c58ff46100d4d76ca1
 .status {
     display: flex;
     align-items: center;
@@ -680,7 +677,6 @@ button {
         width: 240px;
     }
 
-<<<<<<< HEAD
     .chat-header {
         padding: 0 18px;
     }
@@ -695,8 +691,6 @@ button {
         font-size: 11px;
     }
 
-=======
->>>>>>> 6465356a40555210988254c58ff46100d4d76ca1
     .messages,
     .message-form,
     .typing {
@@ -728,7 +722,6 @@ button {
     }
 
     .chat-header {
-<<<<<<< HEAD
         height: auto;
         min-height: 72px;
         padding: 12px 14px;
@@ -748,10 +741,6 @@ button {
     .chat-navigation a {
         flex-shrink: 0;
         padding: 8px 10px;
-=======
-        height: 72px;
-        padding: 0 18px;
->>>>>>> 6465356a40555210988254c58ff46100d4d76ca1
     }
 
     .messages {

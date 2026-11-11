@@ -3,7 +3,7 @@
 // Desenvolvimento no mesmo computador: http://localhost:3000
 // Teste em outro dispositivo na mesma rede: use o IP local do computador,
 // por exemplo http://192.168.0.10:3000. Em produção, informe a URL pública.
-const API_URL = window.VM_API_URL || "http://localhost:3000";
+const API_URL = window.VM_API_URL || "https://back-vivamente-vercel-ee3j.vercel.app/";
 
 /* ---------- Sessão (token + dados do usuário) ---------- */
 const Sessao = {
@@ -192,6 +192,41 @@ function montarMenu() {
     document.querySelectorAll("[data-somente]").forEach(el => {
         el.hidden = tipo !== el.dataset.somente;
     });
+    // Links que só aparecem para quem já fez login (a Home é pública)
+    const logado = !!(Sessao.token && Sessao.usuario);
+    document.querySelectorAll("[data-logado]").forEach(el => { el.hidden = !logado; });
+    montarMenuMobile();
+}
+
+/* Botão hambúrguer: o menu vira uma lista recolhível em telas menores */
+function montarMenuMobile() {
+    const cab = document.querySelector("header .header-container");
+    const nav = cab && cab.querySelector("nav");
+    if (!nav || cab.querySelector(".menu-toggle")) return;
+
+    nav.id = nav.id || "menu-principal";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "menu-toggle";
+    btn.setAttribute("aria-label", "Abrir menu");
+    btn.setAttribute("aria-controls", nav.id);
+    btn.setAttribute("aria-expanded", "false");
+    btn.innerHTML = "<span></span><span></span><span></span>";
+    cab.insertBefore(btn, nav);
+
+    const fechar = () => {
+        document.body.classList.remove("menu-aberto");
+        btn.setAttribute("aria-expanded", "false");
+        btn.setAttribute("aria-label", "Abrir menu");
+    };
+    btn.addEventListener("click", () => {
+        const aberto = document.body.classList.toggle("menu-aberto");
+        btn.setAttribute("aria-expanded", String(aberto));
+        btn.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
+    });
+    nav.addEventListener("click", e => { if (e.target.closest("a")) fechar(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") fechar(); });
+    window.addEventListener("resize", () => { if (window.innerWidth > 1100) fechar(); });
 }
 
 /* Atualiza o saldo de pontos (somente paciente) em elementos com a classe .pontos-valor */

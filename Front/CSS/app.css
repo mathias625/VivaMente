@@ -395,3 +395,102 @@ nav a {
     background: var(--hover);
     transform: translateY(-2px);
 }
+
+
+/* ===== Menu responsivo (hambúrguer) e contato ===== */
+.menu-toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 10px;
+    background: transparent;
+    cursor: pointer;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background: #fff;
+    transition: 0.3s;
+}
+
+.menu-aberto .menu-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-aberto .menu-toggle span:nth-child(2) { opacity: 0; }
+.menu-aberto .menu-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+nav a.active { color: var(--secondary); }
+
+.contato-aviso {
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-size: 15px;
+    text-align: center;
+}
+.contato-aviso.ok { background: #d9f7e6; color: #14663a; border: 1px solid #9be3b9; }
+.contato-aviso.erro { background: #ffe5e5; color: #a12626; border: 1px solid #f3aaaa; }
+.contato button:disabled { opacity: 0.7; cursor: wait; transform: none; }
+
+@media (max-width: 1100px) {
+    header { height: 70px; }
+
+    .header-container {
+        flex-direction: row;
+        padding: 0;
+    }
+
+    .logo { font-size: 28px; }
+    .menu-toggle { display: flex; }
+
+    header nav {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        display: none;
+        max-height: calc(100vh - 70px);
+        overflow-y: auto;
+        padding: 8px 5% 18px;
+        background: rgba(2, 62, 138, 0.98);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+    }
+
+    .menu-aberto header nav { display: block; }
+
+    header nav ul {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        margin: 0;
+    }
+
+    header nav li[hidden] { display: none; }
+
+    header nav a {
+        display: block;
+        padding: 14px 4px;
+        font-size: 16px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    header nav a::after { display: none; }
+    header nav li:last-child a { border-bottom: 0; }
+}
+
+@media (max-width: 768px) {
+    .login-section { padding-top: 110px; }
+    #toast-caixa { top: 85px; }
+    .tarefas-section { padding-top: 110px; }
+}
+
+@media (max-width: 480px) {
+    .logo { font-size: 24px; }
+    .hero { min-height: 560px; padding-top: 70px; }
+}
