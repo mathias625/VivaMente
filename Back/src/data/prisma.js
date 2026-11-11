@@ -1,24 +1,16 @@
-
 const { PrismaClient } = require("@prisma/client");
-const { PrismaMariaDb } = require("@prisma/adapter-mariadb");
+const { PrismaPg } = require("@prisma/adapter-pg");
 
-if (!process.env.DATABASE_URL) {
-    throw new Error("DATABASE_URL não foi configurada no arquivo .env");
-}
+const url = new URL(process.env.DATABASE_URL);
+url.searchParams.delete("sslmode");
+url.searchParams.delete("pgbouncer");
 
-const databaseUrl = new URL(process.env.DATABASE_URL);
-
-const adapter = new PrismaMariaDb({
-    host: databaseUrl.hostname,
-    port: Number(databaseUrl.port || 3306),
-    user: decodeURIComponent(databaseUrl.username),
-    password: decodeURIComponent(databaseUrl.password),
-    database: decodeURIComponent(databaseUrl.pathname.replace(/^\//, "")),
-    connectionLimit: 10
+const adapter = new PrismaPg({
+    connectionString: url.toString(),
+    ssl: { rejectUnauthorized: false },
+    max: 3 
 });
 
-const prisma = new PrismaClient({
-    adapter
-});
+const prisma = new PrismaClient({ adapter });
 
-module.exports = prisma;
+module.exports = prisma;  

@@ -3,8 +3,7 @@ generator client {
 }
 
 datasource db {
-    provider = "mysql"
-    
+  provider  = "postgresql"
 }
 
 model Psicologo {
@@ -82,13 +81,20 @@ model Mensagem {
 
 model Checkin {
     id         Int      @id @default(autoincrement())
-    // Instante exato em que o paciente concluiu o check-in.
     data       DateTime @default(now())
-    // Dia do check-in no fuso de São Paulo, usado para impedir mais de um por dia.
     dia        DateTime @db.Date
     pacienteId Int
 
     paciente Paciente @relation(fields: [pacienteId], references: [id], onDelete: Cascade)
 
     @@unique([pacienteId, dia])
+}
+
+model Contato {
+    id       Int      @id @default(autoincrement())
+    nome     String
+    email    String
+    assunto  String
+    mensagem String
+    criadaEm DateTime @default(now())
 }
